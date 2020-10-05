@@ -13,7 +13,7 @@ This requires socket API [proposal](https://github.com/WebAssembly/WASI/issues/3
 
 Similarly to `stdio`, wasi-common allows the application (`enarx-wasmldr`) to pass in a virtual `Handle` as a file visible to the Wasm workload, while there is a limitation such as `poll_oneoff` doesn't work on that file. Outgoing connection (i.e., socket associated with `connect`) is simple, while incoming connection requires some trick, because the connection can come at any time after `enarx-wasmldr` is lauched.
 
-### Option 2.1: `enarx-wasmldr` launches the Wasm workload each time when it `accept`'s a new connection
+### Option 2.1: `enarx-wasmldr` launches the Wasm workload each time when it `accept`s a new connection
 
 This is simpler, but when the Wasm workload also has an outgoing network connection, sharing the connection among multiple instance can be unreliable.
 
