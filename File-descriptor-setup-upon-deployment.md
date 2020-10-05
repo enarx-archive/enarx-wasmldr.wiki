@@ -21,6 +21,6 @@ This is simpler, but when the Wasm workload also has an outgoing network connect
 
 This might provide more flexibility, though it require changes in `wasi-common` because pre-populated virtual filesystem cannot be modified by the host after the Wasm workload launches.
 
-### Option 2.3: the Wasm workload is responsible for multiplexing, through a custom WASI module
+### Option 2.3: `enarx-wasmldr` exposes a `listen`ing socket as a regular file, the Wasm workload is responsible for multiplexing, through a custom WASI module
 
 TBD (looks too complicated).
