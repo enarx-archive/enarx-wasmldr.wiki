@@ -13,7 +13,7 @@ This requires the WASI socket API [proposal](https://github.com/WebAssembly/WASI
 
 This is probably the most flexible, while it may have security implications. The idea is to expose the table used for managing file descriptors in wasi-common to the WASI host as well as other WASI instances. This require modification to the wasi-common crate something like [this](https://github.com/bytecodealliance/wasmtime/pull/2304). 
 
-## Option 3: Use the existing machinery
+## Option 3: Use the existing preopen machinery
 
 Similarly to `stdio`, wasi-common allows applications to pass in a virtual `Handle` as a file visible to the Wasm gues, though there is a limitation such as `poll_oneoff` doesn't work on that handle. As for network connections, outgoing connections (i.e., created with `connect`) would be simple, while incoming connections (i.e., created with `listen` and `accept`) would be tricky because those connections can come at any time.
 
