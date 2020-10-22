@@ -3,7 +3,7 @@ When being deployed into a Keep, a Wasm workload may be provided with file descr
 * Outgoing network connection (TCP, QUIC, ...)
 * Incoming network connection (TCP, QUIC, ...)
 
-The simplest form is standard I/O, which wasi-common already provides a way to configure through the `Handle` trait and `stdio` methods on `WasiCtx`. For networking connection, there are a couple of options.
+The simplest form is standard I/O, which wasi-common already provides a way to configure through the `Handle` trait and `stdio` methods on `WasiCtx`. For network connection, there are a couple of options.
 
 ## Option 1: Let the Wasm workload itself do the connection setup
 
