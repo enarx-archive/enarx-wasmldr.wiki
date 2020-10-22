@@ -11,7 +11,7 @@ This requires the WASI socket API [proposal](https://github.com/WebAssembly/WASI
 
 ## Option 2: Dynamically inject file descriptors to the Wasm workload
 
-This is probably most flexible, but I haven't thought of any security implications. The idea is to expose the table used for managing file descriptors in wasi-common to the WASI host as well as other modules. This require modification something like [this](https://github.com/bytecodealliance/wasmtime/pull/2304) to the wasi-common crate. 
+This is probably the most flexible, while it may have security implications. The idea is to expose the table used for managing file descriptors in wasi-common to the WASI host as well as other WASI instances. This require modification something like [this](https://github.com/bytecodealliance/wasmtime/pull/2304) to the wasi-common crate. 
 
 ## Option 3: Use the existing machinery
 
