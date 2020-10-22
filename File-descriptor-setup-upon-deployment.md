@@ -25,6 +25,6 @@ This is simpler, though sharing the existing connection(s) among multiple instan
 
 This might provide more flexibility, though it require changes in `wasi-common` because pre-populated virtual filesystem cannot be modified by the host after the Wasm workload launches.
 
-### Option 3.3: Expose a listening socket as a regular file, the Wasm workload is responsible for accepting and multiplexing
+### Option 3.3: Expose a listening socket as a regular file, the Wasm workload is responsible for accepting connections
 
-That would eventually invent a protocol analogous to HTTP/2.
+That would eventually invent an HTTP/2 like multiplexing protocol.
