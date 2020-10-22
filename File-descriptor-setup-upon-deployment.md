@@ -15,11 +15,11 @@ This is probably the most flexible, while it may have security implications. The
 
 ## Option 3: Use the existing machinery
 
-Similarly to `stdio`, wasi-common allows the application (`enarx-wasmldr`) to pass in a virtual `Handle` as a file visible to the Wasm workload, while there is a limitation such as `poll_oneoff` doesn't work on that file. Outgoing connection (i.e., created with `connect`) would be simple, while incoming connection (i.e., created with `listen` and `accept`) would require some trick because the connection can come at any time after `enarx-wasmldr` is lauched.
+Similarly to `stdio`, wasi-common allows applications to pass in a virtual `Handle` as a file visible to the Wasm gues, though there is a limitation such as `poll_oneoff` doesn't work on that handle. As for network connections, outgoing connections (i.e., created with `connect`) would be simple, while incoming connections (i.e., created with `listen` and `accept`) would be tricky because those connections can come at any time.
 
 ### Option 3.1: Launch a fresh instance of the Wasm workload each time when `enarx-wasmldr` accepts a new connection
 
-This is simpler, though sharing the existing connection(s) among multiple instances can be tricky.
+This is simple, though sharing the existing connection(s) among multiple Wasm instances can be tricky.
 
 ### Option 3.2: Expose listening socket as a directory to the Wasm workload, represent a new connection as a file created under it
 
@@ -27,4 +27,4 @@ This might provide more flexibility, though it require changes in `wasi-common` 
 
 ### Option 3.3: Expose a listening socket as a regular file, the Wasm workload is responsible for accepting connections
 
-That would eventually invent an HTTP/2 like multiplexing protocol.
+This would eventually invent an HTTP/2 like multiplexing protocol.
