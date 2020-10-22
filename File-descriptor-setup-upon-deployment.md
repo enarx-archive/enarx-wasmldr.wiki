@@ -7,7 +7,7 @@ The simplest form is standard I/O, which wasi-common already provides a way to c
 
 ## Option 1: Let the Wasm workload itself do the connection setup
 
-This requires the WASI socket API [proposal](https://github.com/WebAssembly/WASI/issues/315) or similar to be merged in WASI proper.
+This requires the WASI socket API [proposal](https://github.com/WebAssembly/WASI/issues/315) or similar to be merged in the upstreams.
 
 ## Option 2: Dynamically inject file descriptors to the Wasm workload
 
