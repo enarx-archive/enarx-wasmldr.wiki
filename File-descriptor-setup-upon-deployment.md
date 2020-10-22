@@ -24,3 +24,7 @@ This might provide more flexibility, though it require changes in `wasi-common` 
 ### Option 2.3: `enarx-wasmldr` exposes a `listen`ing socket as a regular file, the Wasm workload is responsible for multiplexing, through a custom WASI module
 
 TBD (looks too complicated).
+
+## Option 3: Add a new mechanism to inject file descriptors to wasmtime
+
+This is probably most flexible, but I haven't thought of any security implications. The idea is to expose the table used for managing file descriptors in `wasi-common` to the WASI host as well as other modules. This require modification something like [this](https://github.com/bytecodealliance/wasmtime/pull/2304) to the `wasi-common` crate. 
