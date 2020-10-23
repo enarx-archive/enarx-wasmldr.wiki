@@ -1,4 +1,4 @@
-When being deployed into a Keep, a Wasm workload may be provided with file descriptors set up to communicate with external entities.  In this draft we take into account of the following variants:
+When being deployed into a Keep, a Wasm workload may be provided with a set of file descriptors to communicate with external entities.  In this draft we take into account of the following variants:
 * Standard I/O
 * Outgoing network connection (TCP, QUIC, ...)
 * Incoming network connection (TCP, QUIC, ...)
