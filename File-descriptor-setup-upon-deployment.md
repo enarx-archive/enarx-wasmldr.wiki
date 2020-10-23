@@ -5,7 +5,7 @@ When being deployed into a Keep, a Wasm workload may be provided with a set of f
 
 The simplest form is standard I/O, which wasi-common already provides a way to configure through the `Handle` trait and `stdio` methods on `WasiCtx`. For network connections, there are a couple of options.
 
-## Option 1: Let the Wasm workload itself do the connection setup
+## Option 1: Let the Wasm workload do the connection setup by itself
 
 This requires the WASI socket API [proposal](https://github.com/WebAssembly/WASI/issues/315) or similar to be merged in the upstreams (WASI and wasmtime).
 
